@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: zestful-maxwell-f9a18c5ea1-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-d9034e-coll-62e44ec9054b4c6c8b8fb853d9315f8a/ # e.g. /infallible-naveen-... zestful-maxwell-f9a18c5ea1/
+  scaleTargetRef:
+    name: zestful-maxwell-f9a18c5ea1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: zestful-maxwell-f9a18c5ea1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

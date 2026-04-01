@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: zestful-maxwell-f9a18c5ea1-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: zestful-maxwell-f9a18c5ea1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
